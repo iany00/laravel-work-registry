@@ -1,0 +1,70 @@
+{
+    "name": "iany00/laravel-work-registry",
+    "description": "Exactly-once completion for dynamically discovered, highly concurrent Laravel queue work. A Redis registry of units of work, with atomic Lua scripts.",
+    "keywords": ["laravel", "queue", "redis", "lua", "concurrency", "jobs", "import", "exactly-once"],
+    "license": "MIT",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Ionut Airinei",
+            "homepage": "https://github.com/iany00"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "illuminate/bus": "^12.0|^13.0",
+        "illuminate/console": "^12.0|^13.0",
+        "illuminate/container": "^12.0|^13.0",
+        "illuminate/contracts": "^12.0|^13.0",
+        "illuminate/events": "^12.0|^13.0",
+        "illuminate/queue": "^12.0|^13.0",
+        "illuminate/redis": "^12.0|^13.0",
+        "illuminate/support": "^12.0|^13.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.64",
+        "larastan/larastan": "^3.0",
+        "orchestra/testbench": "^10.0|^11.0",
+        "pestphp/pest": "^3.8|^4.0",
+        "phpstan/phpstan": "^2.0",
+        "predis/predis": "^2.2|^3.0"
+    },
+    "suggest": {
+        "ext-redis": "phpredis, the faster Redis client (predis/predis also works)"
+    },
+    "autoload": {
+        "psr-4": {
+            "Iany00\\WorkRegistry\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Iany00\\WorkRegistry\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "pest --exclude-group=concurrency",
+        "test:concurrency": "pest --group=concurrency",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "format": "php-cs-fixer fix",
+        "format:check": "php-cs-fixer fix --dry-run --diff"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Iany00\\WorkRegistry\\WorkRegistryServiceProvider"
+            ],
+            "aliases": {
+                "WorkRegistry": "Iany00\\WorkRegistry\\Facades\\WorkRegistry"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

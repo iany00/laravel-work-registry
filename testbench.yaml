@@ -1,0 +1,3 @@
+# Used by `vendor/bin/testbench queue:work`, which the concurrency test runs as worker processes.
+providers:
+  - Iany00\WorkRegistry\WorkRegistryServiceProvider

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+         cacheDirectory=".phpunit.cache"
+         failOnRisky="true"
+         failOnWarning="true">
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+        </testsuite>
+        <testsuite name="Concurrency">
+            <directory>tests/Concurrency</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>src</directory>
+        </include>
+    </source>
+    <php>
+        <!-- Real Redis is required. Existing environment variables win (force="false"). -->
+        <env name="REDIS_HOST" value="127.0.0.1" force="false"/>
+        <env name="REDIS_PORT" value="6379" force="false"/>
+        <env name="REDIS_CLIENT" value="phpredis" force="false"/>
+        <env name="REDIS_PREFIX" value="wr-test-" force="false"/>
+        <env name="QUEUE_CONNECTION" value="redis" force="false"/>
+        <env name="CACHE_STORE" value="array" force="false"/>
+        <env name="QUEUE_FAILED_DRIVER" value="null" force="false"/>
+    </php>
+</phpunit>

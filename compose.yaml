@@ -1,0 +1,38 @@
+# Run the whole toolchain without PHP or Redis on your machine:
+#   docker compose run --rm app composer test
+# or use the Makefile shortcuts (`make help`).
+name: laravel-work-registry
+
+services:
+  app:
+    build:
+      context: docker
+      args:
+        PHP_VERSION: ${PHP_VERSION:-8.4}
+    image: laravel-work-registry-php:${PHP_VERSION:-8.4}
+    volumes:
+      - .:/app
+      - vendor:/app/vendor
+      - composer-cache:/tmp/composer/cache
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_CLIENT: ${REDIS_CLIENT:-phpredis}
+      WORK_REGISTRY_SEED: ${WORK_REGISTRY_SEED:-}
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  vendor:
+    name: laravel-work-registry-vendor-php${PHP_VERSION:-8.4}
+  composer-cache:
+    name: laravel-work-registry-composer-cache

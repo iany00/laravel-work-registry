@@ -3,7 +3,7 @@
 [![Tests](https://github.com/iany00/laravel-work-registry/actions/workflows/tests.yml/badge.svg)](https://github.com/iany00/laravel-work-registry/actions/workflows/tests.yml)
 [![PHPStan](https://img.shields.io/badge/PHPStan-level%20max-brightgreen.svg)](phpstan.neon.dist)
 [![Latest Version](https://img.shields.io/packagist/v/iany00/laravel-work-registry.svg)](https://packagist.org/packages/iany00/laravel-work-registry)
-[![PHP Version](https://img.shields.io/packagist/php-v/iany00/laravel-work-registry.svg)](composer.json)
+[![PHP Version](https://img.shields.io/packagist/dependency-v/iany00/laravel-work-registry/php.svg)](composer.json)
 
 **A big job split into hundreds of queued jobs, where each job can discover more work. When is *all* of it done, and who announces it, exactly once?**
 
